@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>История математики · Адвент-календарь</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f9ff;background:linear-gradient(#92a6bd,#617894 43%,#344b66 73%,#101b29 98%);font:16px Arial,sans-serif;min-height:100svh}body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 68% 32%,#e0efff55,transparent 55%),linear-gradient(90deg,#10213b44,transparent);pointer-events:none}
+main{width:min(100%,190svh);margin:auto;min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+header{width:39%;text-align:center;z-index:1;position:relative;transform:translateX(2%)}h1,.serif,#timer b,h2{font-family:'Times New Roman',serif;font-weight:400}
+h1{font-size:min(6.6vw,12svh);line-height:.91;margin:.32em 0;letter-spacing:-.05em;text-shadow:0 3px 20px #19314d33}h1 i{display:block;font-size:.88em;letter-spacing:-.055em}
+.label{text-transform:uppercase;letter-spacing:.23em;font-size:clamp(11px,.88vw,18px);font-weight:500}.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:6% auto;color:#e5f4ff;font-size:24px}.orn:after,.orn:before{content:'';width:23%;height:1px;background:linear-gradient(90deg,transparent,#eef7ff)}.orn:after{transform:rotate(180deg)}
+#timer{display:flex;justify-content:center;margin:3% 0 8%;font-size:min(3.55vw,6.6svh)}#timer div{position:relative;width:1.9em}#timer div+div:before{content:':';position:absolute;left:-.08em;top:.12em;font: .7em Georgia;color:#bfd0e2}#timer b{display:block;font-variant-numeric:tabular-nums}small{display:block;font:clamp(11px,.87vw,16px) Arial;letter-spacing:.05em;color:#e1ebf8}
+a,button,input,textarea{font:inherit;color:inherit}a,button{cursor:pointer}a{text-decoration:none}.ruby{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ffc8bd88;border-radius:50px;background:linear-gradient(#ab2038,#78051b);box-shadow:0 7px 25px #0e162a44,inset 0 0 0 3px #8e0b24,inset 0 0 0 4px #ffe2cc55;padding:1.07em 1.65em;color:white;font-size:clamp(14px,1.05vw,21px);transition:.3s}.ruby:hover{filter:brightness(1.18);transform:translateY(-2px)}
+#scene{width:min(60vw,105svh);position:relative;aspect-ratio:1.08;flex:none;transition:transform .82s cubic-bezier(.25,.7,.2,1);isolation:isolate}#ball{clip-path:inset(-5% -5% 13%);position:absolute;width:92%;height:99.36%;top:0%;left:4%;border-radius:50%;background:radial-gradient(circle at 50% 56%,#d1e4fa66 12%,#9fb5cf77 50%,#283e5b66 69%,#e9faff99 73%);box-shadow:inset 4px 6px 6px #ffffff90,inset -8px -10px 24px #fff9,inset 0 0 60px #e6f4ff5c,0 -1px 2px white;overflow:hidden}
+#ball:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 14% 3% at 57% 4%,#fff,transparent),radial-gradient(ellipse 25% 7% at 55% 4%,#fff6,transparent);transform:rotate(16deg)}
+#house{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+#snow{position:absolute;width:100%;height:100%;inset:0;clip-path:circle(45.8% at 50% 48%);pointer-events:none}
+#plinth{position:absolute;top:83%;left:14%;width:72%;height:13%;border-radius:50% / 24%;background:linear-gradient(90deg,#270007,#8a0014 18%,#48000b 48%,#820016 78%,#240006);box-shadow:0 1.5vw 1.3vw -.7vw #030911aa,inset 0 -.5vw .5vw #170007,inset 0 -1vw .4vw #9c0014,inset 0 -1.4vw .5vw #34000a;display:grid;place-items:center}
+#plinth:before{content:'';position:absolute;width:102%;height:42%;top:-14%;border-radius:50%;background:radial-gradient(ellipse,#d0dbe7 50%,white 69%,#82051b 71%);box-shadow:0 .45vw .25vw #b10018,0 .8vw .5vw #320007}
+#progress{position:relative;margin-top:3%;font:small-caps min(1.48vw,2.55svh) Georgia;letter-spacing:.12em;color:#ffeae1}
+.win{background:transparent;position:absolute;border:0;padding:0;perspective:220px;display:grid;place-items:center;outline-offset:-1px;-webkit-tap-highlight-color:transparent}.win span{position:absolute;inset:14% 14%;display:grid;place-items:center;background:radial-gradient(#fff 10%,#ffffffbd 43%,transparent 77%),linear-gradient(90deg,#a1b6da,#cedfff 45%,#758199 46% 52%,#c2d6f7 53%,#98aacc);border:1px solid #4d5462;box-shadow:inset 0 3px 0 #9a99a9,inset 0 4px 0 #4e5771,0 0 6px #fff8;transition:transform .52s,filter .35s;transform-origin:left;transform:skewY(var(--a));color:#27334b;font:italic min(2.15vw,3.8svh)/1 'Times New Roman';text-shadow:0 0 3px white,0 0 6px white,0 0 9px white}
+.win:hover span,.win:focus-visible span,.today span{filter:brightness(1.12);box-shadow:0 0 14px 4px #fffae4}.win.open span{transform:skewY(var(--a)) rotateY(-114deg);filter:brightness(.76)}.win.read span{background:radial-gradient(#fff,#f8daaa 75%,#c9a088)}.win.done:after{content:'✓';position:absolute;right:0;top:0;background:#82041d;border-radius:50%;padding:2px;color:white;font-size:12px}
+#hint{position:absolute;bottom:0;text-align:center;width:100%;color:#e0eaf7;font-size:clamp(12px,1vw,18px);letter-spacing:.03em}
+dialog{background:linear-gradient(145deg,#fff,#eaf1fa);color:#223650;border:1px solid white;padding:28px 32px;width:min(510px,94vw);max-height:94dvh;border-radius:24px;text-align:center;box-shadow:0 20px 90px #0e1c32aa}
+dialog[open]{animation:appear .5s both}dialog::backdrop{background:#24365166;backdrop-filter:blur(7px)}@keyframes appear{from{opacity:0;transform:translateY(60px) scale(.8)}}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.03;margin:12px 0}p{line-height:1.48;text-align:left}#source,#status,.note{font-size:14px;color:#51637e;line-height:1.45}#status{margin-top:10px;color:#810725;overflow-wrap:anywhere}#status a{text-decoration:underline}
+button{border:0;background:transparent}#close{position:absolute;top:7px;right:7px;font-size:28px;width:44px;height:44px}
+input,textarea{width:100%;border:1px solid #b8c5d6;border-radius:10px;padding:12px;background:white}textarea{resize:vertical;min-height:96px;padding-right:48px;display:block}.answer{position:relative;margin:10px 0}#clip{position:absolute;top:3px;right:3px;width:42px;height:42px;color:#851730}#remove{overflow-wrap:anywhere;max-width:100%;margin-bottom:6px}form .ruby{margin-top:14px;font-size:16px;width:100%}button:disabled{opacity:.55}
+.token{display:grid;place-items:center;border-radius:50%;width:84px;height:84px;background:radial-gradient(ellipse at 45% 35%,white 35%,#e9effb 64%,#bccbdc 68%,#fff 70%);box-shadow:0 8px 14px #41578033;font:bold italic 52px Georgia;color:#be244c;text-shadow:1px 1px #ffe4a0,2px 2px #972332,3px 3px #60162d,4px 6px 6px #4e133859;margin:0 auto 15px}
+#fly{position:fixed;pointer-events:none;z-index:5;display:none}
+@media(max-aspect-ratio:6/5),(max-width:800px){main{flex-direction:column;padding:32px 0 25px;justify-content:center;gap:14px}header{display:contents}h1{font-size:clamp(43px,9vw,76px);margin:0;text-align:center}h1 i{display:inline}.orn{display:none}header .label:nth-of-type(3){order:3}#timer{font-size:34px;margin:0;order:4}.ruby{order:5}#scene{width:min(115vw,820px);margin:5px 0 12px;order:2}.win span{font-size:min(4.5vw,32px)}#progress{font-size:min(3vw,21px)}#hint{bottom:-9px}dialog{padding:22px 18px}.token{width:65px;height:65px;font-size:40px}}
+@media(max-width:540px){h1 i{display:block}#scene{width:119vw}.win span{inset:11%;font-size:4.9vw}#hint{font-size:11px}.label{letter-spacing:.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.win:disabled{cursor:not-allowed}
+.win:disabled span{background:linear-gradient(90deg,#8495af,#afbed3 46%,#788aa6 48% 52%,#afbed3 54%,#889bb2);color:#35455e;text-shadow:none;box-shadow:inset 0 3px 4px #23395766;filter:none}
+.win:disabled:after{content:'';position:absolute;bottom:2%;right:5%;width:32%;aspect-ratio:1;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%23273650' stroke-width='3'/%3E%3Crect x='2' y='8' width='16' height='11' rx='2' fill='%23273650'/%3E%3Ccircle cx='10' cy='13' r='2' fill='white'/%3E%3C/svg%3E")}
+</style>
+<main><header><div class="label">Адвент-календарь</div><h1>История <i>математики</i></h1><div class="orn">✧</div><div class="label">До Нового года</div><div id="timer" role="timer"></div>
+<a class="ruby" href="https://vk.ru/ann.petrova" target="_blank" rel="noopener"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8H22V12H2ZM4 12V21H20V12M12 8V21M12 8C1 8 5-4 12 8C19-4 23 8 12 8Z"/></svg>Напиши создателю и получи приз</a></header>
+<section id="scene" aria-label="Декабрь"><div id="ball"></div><div id="plinth"><div id="progress"></div></div><svg id="house" viewBox="0 0 1080 1000" aria-hidden="true"></svg><div id="windows"></div><canvas id="snow"></canvas><div id="hint">Нажмите на окно, чтобы открыть задание</div></section></main>
+<div class="token" id="fly"></div>
+<dialog aria-labelledby="title"><button id="close" aria-label="Закрыть">×</button><div class="token" id="symbol"></div><div class="label" id="date"></div><h2 id="title"></h2><div id="source"></div><p id="task"></p>
+<form><input id="student" required placeholder="Имя, фамилия и группа" aria-label="Имя, фамилия и группа" maxlength="120"><div class="answer"><textarea id="answer" placeholder="Напишите ответ или прикрепите решение" maxlength="6000" aria-label="Ответ"></textarea><button type="button" id="clip" aria-label="Прикрепить файл" title="Прикрепить файл"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M20 11L11 20A6 6 0 0 1 2.5 11.5L12 2A4 4 0 0 1 18 8L8.5 17.5A2 2 0 0 1 5.5 14.5L15 5"/></svg></button></div><input hidden type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.txt"><button type="button" hidden id="remove"></button><div class="note">PDF, JPG, PNG, DOCX или TXT до 5 МБ</div><button id="send" class="ruby">Отправить решение</button><div id="status" role="status"></div></form></dialog>
+<script>
+const tasks=`1|2|∞|Что изучает математика?|Возьмите фасад дома в снежном шаре. Придумайте о нём один вопрос про количественные отношения и один про пространственные формы. Объясните, чем различаются эти вопросы.
+1|3|±|Откуда берутся задачи?|После разлива реки нужно восстановить границы поля. Математик пытается понять, почему диагональ квадрата несоизмерима со стороной. Где действует внешний стимул развития математики, а где внутренний? Обоснуйте ответ.
+1|3–10|Ⅳ|Четыре эпохи|Постройте шкалу времени по периодизации А. Н. Колмогорова. Укажите названия и примерные границы четырёх периодов. Для каждого подберите одно достижение и поясните свой выбор.
+2–3|15|×|Умножение на папирусе|Египетский писец умеет удваивать и складывать. Вычислите его способом 13 × 17. Начните таблицу с пары 1 и 17, отметьте нужные строки и объясните выбор.
+2–3|18|Ⅹ|Дата на фасаде|Запишите римскими цифрами число 1994. Расшифруйте запись MMXXVII и объясните, почему в одном случае знак меньшего значения вычитают, а в другом прибавляют.
+2–3|19|60|Два клинописных разряда|В вавилонской записи старший разряд содержит 2, младший — 17. Найдите целое число в десятичной системе. Затем разложите 185 на разряды по основанию 60 и проверьте результат.
+2–3|26–28|⅙|Доля пирога|Представьте 5/6 и 7/12 в виде суммы двух разных дробей с числителем 1. Нарисуйте деление пирога для одного примера и проверьте обе суммы.
+2–3|29–30|÷|Десятая часть|Запишите 3/8 в виде десятичной дроби. Какую реформу мер и монет предложил Симон Стевин? На примере 3/8 метра покажите, как десятичная запись помогает перейти к миллиметрам.
+2–3|45–46|17|Решето Эратосфена|Выпишите числа от 2 до 31. По очереди вычёркивайте составные числа, кратные 2, 3 и 5. Какие дни остались? Объясните, почему следующий проход уже не нужен.
+4–5|1–3|△|Землемеры Нила|После разлива Нила участок в форме прямоугольника 18 × 12 локтей превратился в треугольник с теми же основанием и высотой. Начертите оба участка. Как изменилась площадь и почему это было важно для землемеров?
+4–5|23–25|cube|Делосский куб|Ребро кубического алтаря равно 2 локтям. Какое ребро даст вдвое больший объём? Запишите уравнение и точный ответ. Проверьте, во сколько раз вырос бы объём при удвоении ребра.
+4–5|23–26|∠|Три задачи древности|Сформулируйте задачи о трисекции угла, квадратуре круга и удвоении куба. Какие инструменты разрешены? Покажите на угле 90°, почему один удачный пример ещё не даёт общего способа трисекции.
+4–5|31–32|○|Циркуль Евклида|На отрезке AB постройте равносторонний треугольник двумя окружностями. Подпишите центры и радиусы. Укажите, какие постулаты разрешают провести окружности и соединить точки. Докажите равенство сторон.
+4–5|53–54|π|Кривая в координатах|Покажите идею Декарта на уравнении x² + y² = 25. Найдите четыре точки на осях и ещё две вне осей. Постройте кривую и объясните, как из уравнения узнать её радиус.
+4–5|84–90|∥|Сколько параллельных?|Через точку вне прямой нужно провести прямую, которая с ней не пересечётся. Сравните ответы Евклида и Лобачевского. Какой постулат стал предметом спора и почему рисунка на бумаге недостаточно для доказательства?
+6–7|2–3|√|Квадрат на табличке|Площадь квадрата вместе с прямоугольником шириной 6 и длиной в сторону квадрата равна 40. Составьте уравнение. Разделите прямоугольник на две полосы и достройте фигуру до квадрата. Найдите длину стороны.
+6–7|8–9|≡|Исключение по-китайски|Решите систему 2x + 3y = 19 и 3x + 2y = 21 методом исключения. Запишите коэффициенты в таблицу, покажите преобразования и объясните связь с методом фан-чен.
+6–7|15–16|=|Восстановление и сокращение|В уравнении 3x − 7 = x + 9 сначала устраните вычитаемое, затем уберите одинаковые слагаемые с обеих сторон. Подпишите, где применяются «ал-джабр» и «ал-мукабала». Проверьте корень.
+6–7|19–23|x³|Тайна кубического уравнения|Составьте хронику из трёх событий об открытиях дель Ферро, Тартальи и Кардано. Различите открытие и публикацию метода. Для уравнения x³ + 6x = 20 найдите целый корень подбором.
+6–7|23–25|Σ|Буквы Виета|Два числа дают в сумме 11, а в произведении 24. Составьте квадратное уравнение с этими корнями и решите его. Замените 11 и 24 буквами S и P и объясните, чем полезна общая запись.
+6–7|34–39|↻|Симметрии снежинки|Рассмотрите правильный шестиугольник. Выпишите все повороты вокруг центра, совмещающие его с собой, от 0° до 360° без повторов. Найдите поворот, обратный 120°, и поясните, как здесь проявляется понятие группы.
+8–9|1–2|f|Функция до формулы|Составьте для чисел от 1 до 5 таблицу квадратов и обратных величин по примеру вавилонских таблиц. Запишите обе зависимости формулами. Что изменится, если добавить ноль?
+8–9|5–7|ƒ|Правило Дирихле|Пусть f(x) равна 1 для рациональных x и 0 для иррациональных. Найдите значения в точках 0, √2, 3/4 и π. Объясните по определению Дирихле, почему перед нами функция.
+8–9|11–12|△|Сечения Кавальери|Два параллелограмма имеют одинаковые основания и высоты, но разные наклоны боковых сторон. Нарисуйте их на одной прямой и проведите три сечения параллельно основаниям. Объясните равенство площадей через принцип Кавальери.
+8–9|12–15|Δ|Как поймать касательную?|Для y = x² возьмите точки с абсциссами 2 и 2 + h. Найдите наклон секущей при h = 1, 0,1 и 0,01. Упростите общую формулу и выведите уравнение касательной при x = 2.
+8–9|15–23|∫|Два языка анализа|Точка движется по закону s = t³. Найдите скорость при t = 2. Запишите производную в обозначениях Ньютона и Лейбница. Объясните, какую идею подчёркивает каждая запись.
+10|1–4|!|Гирлянда перестановок|Есть пять разных ёлочных игрушек. Сколькими способами можно выстроить три из них в ряд? А сколько получится наборов из трёх игрушек, если порядок не важен? Объясните отношение ответов.
+10|2–4|△|Треугольник Паскаля|Постройте строки треугольника Паскаля от нулевой до пятой. По пятой строке раскройте (a + b)⁵. Объясните, почему коэффициент при a³b² равен числу способов выбрать два места из пяти.
+10|7–9|P|Прерванная партия|Играют до трёх побед. При счёте 2:1 партию прервали. Каждый раунд независим, шансы равны. Разберите четыре возможных исхода двух следующих раундов, учитывая досрочную победу. Как справедливо разделить 80 монет?
+10|12–16|→|Маршрут по снегу|Сначала пройдите 3 шага на восток и 4 на север, затем 1 на запад и 2 на юг. Изобразите оба перемещения направленными отрезками. Найдите координаты и длину результирующего вектора. Чем она отличается от длины пути?
+10|12–19|∞|Новогодняя открытка|Создайте открытку о трёх истоках векторного исчисления. Для каждого укажите идею и имя из лекции. В центре нарисуйте один пример сложения векторов и объясните, как он связывает геометрию с алгеброй.
+
+`.trim().split('\n').map(l=>l.trim().split('|'))
+const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+
+let art=`<defs>
+<linearGradient id="stone" x2="0.3" y2="1"><stop stop-color="#e4ecf7"/><stop offset="1" stop-color="#a8bdd1"/></linearGradient>
+<linearGradient id="wall" x2=".8" y2=".6"><stop stop-color="#b3c6d9"/><stop offset="1" stop-color="#8098af"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#d5f3fd"/><stop offset="1" stop-color="#759bab"/></linearGradient>
+<linearGradient id="shop" x2=".9" y2=".3"><stop stop-color="#f9f2da"/><stop offset=".6" stop-color="#fffcf2"/><stop offset="1" stop-color="#b9c9d7"/></linearGradient>
+<pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#d9e3eb" stroke="#525d6d" stroke-width="1"/></pattern>
+<filter id="sketch"><feTurbulence baseFrequency=".044" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4"/></filter>
+</defs><g stroke="#3b495d" stroke-linejoin="round" stroke-width="1.55" filter="url(#sketch)">
+<path d="M167 223L227 154 606 69 853 157 914 222 614 162Z" fill="url(#metal)"/>
+<path d="M606 69L614 162 914 222 853 157Z" fill="#7998ac"/>`
+const path=(d,c='none',s=1.5)=>'<path d="'+d+'" fill="'+c+'" stroke-width="'+s+'"/>'
+for(let i=0;i<32;i++){
+ let t=i/32
+ art+=path('M'+(227+379*t)+' '+(154-85*t)+'L'+(167+447*t)+' '+(223-61*t),'none',1)
+ art+=path('M'+(606+247*t)+' '+(69+88*t)+'L'+(614+300*t)+' '+(162+60*t),'none',.85)
+}
+art+=path('M208 171L226 150 606 65 854 154 868 172 847 163 606 77 236 159Z','#eff9ff')
+const poly=(x,y,w,h,sl,c)=>path('M'+x+' '+y+'l'+w+' '+sl+'v'+h+'l'+(-w)+' '+(-sl)+'Z',c)
+let places=[]
+for(let side=0;side<2;side++){
+ const dir=side?1:-1,w=side?286:438,n=side?3:5,x=614+dir*w
+ const band=(y,h,s,c,o=0)=>poly(614,y,dir*(w+o),h,s,c)
+ art+=path('M614 160L'+x+' 224V834L614 842Z',side?'url(#wall)':'url(#stone)')
+ art+=path('M614 842L'+x+' 834V300Z',side?'#8ca2b7':'#bdcfdf',0)
+ for(let [y,h,off,c] of [[137,12,23,'#f3f9ff'],[149,9,16,'#7d899a'],[158,10,12,'#d7e6ed'],[168,12,5,'#707e90'],[180,9,1,'#e1eaf2'],[192,14,0,'#616d8033'],[580,10,15,'#edf6ff'],[590,12,10,'#647586'],[602,12,4,'#c5d5e0'],[714,19,4,'#495666'],[830,10,4,'#4e5864']])art+=band(y,h,Math.max(-6,82-y*.107),c,off)
+ for(let j=0;j<n;j++){
+ let t=(j+.5)/n,cx=614+dir*w*t,skew=dir*6
+ for(let r=0;r<4;r++){
+ let cy=251+r*92+(54-r*11)*t,angle=Math.atan(dir*(54-r*11)/w)*180/Math.PI
+ places.push({cx,cy,angle,order:r*8+(side?5+j:4-j)})
+ art+='<g transform="translate('+cx+' '+cy+') skewY('+angle+')">'
+ art+=path('M-29 31V-35H29V31Z','#758297')+path('M-24 30V-28H29V30Z','#fff6da')+path('M-29 -35L-24 -28H29M-24 -28V30')
+ if(r===1||r===3||j%2===0)art+=path('M-33 30H33V36H-33Z','#93acbf')+path('M-35 30H35V33H-35Z','#eef8ff')+path('M-32 30v-9l-3 4 3 3 3-3-3-4M32 30v-9l-3 4 3 3 3-3-3-4')
+ else art+=path('M-30 30H30V33H-30Z','#e7eff6')
+ art+='</g>'
+ }
+ let y=615+t*16
+ art+='<g transform="translate('+cx+' '+y+') skewY('+dir*2+')">'
+ art+=path('M-43 0H43V97H-43Z','#879ca9')+path('M-32 0H32V97H-32Z','url(#grid)')+path('M-31 89V57Q-30 21 0 23Q30 21 31 57V89Z','url(#shop)')+path('M0 24V89M-30 59H30M-19 31V89M19 31V89')
+ art+=path('M-40 1H-34V95H-40ZM34 1H40V95H34Z','#ccdce3')
+ art+='</g>'
+ let top=734+t*4,bot=830-6*t
+ art+='<g transform="translate('+cx+' '+top+')">'
+ let h=bot-top
+ art+=poly(-38,0,76,h,0,'url(#shop)')+path('M-38 15H38M0 0V'+h+'M-32 0V'+h+'M32 0V'+h,'none',3)
+ art+=poly(-46,0,10,h,0,'#b8cbd3')+poly(-48,0,14,6,0,'#677889')+poly(-48,h-6,14,6,0,'#617381')
+ if(j%2===0)art+=path('M-27 79l12-24h-6l9-15h-4l8-14 8 14h-4l9 15h-6l12 24Z','#758e96')
+ art+='</g>'
+ }
+}
+art+=path('M160 837Q192 822 238 833T390 835T561 837T757 832T919 836Q846 855 611 855T160 837','#f4faff',0)
+$('house').innerHTML=art+'</g><g font-family="Georgia" font-size="16" letter-spacing="6" fill="#fff8ea"><text transform="translate(310 731) rotate(.65)">МАТЕМАТИКА</text><text transform="translate(690 731) rotate(-1)">ДЕКАБРЬ</text></g>'
+let read=new Set,done=new Set
+try{read=new Set(JSON.parse(localStorage.adventRead||'[]'));done=new Set(JSON.parse(localStorage.adventDone||'[]'))}catch{}
+function save(){
+ $('progress').textContent='✧  Открыто '+read.size+' из 31  ✧'
+ try{localStorage.adventRead=JSON.stringify([...read]);localStorage.adventDone=JSON.stringify([...done])}catch{}
+}
+save()
+const buttons=[]
+const unlocked=(day,d=new Date())=>d>=new Date(2026,11,day)
+let lastDate=''
+function refresh(d){
+ if(lastDate===d.toDateString())return
+ lastDate=d.toDateString()
+ buttons.forEach((b,i)=>{
+  const day=i+1
+  b.disabled=!unlocked(day,d)
+  b.title=b.disabled?'Откроется '+day+' декабря 2026 года в 00:00':''
+  b.setAttribute('aria-label',b.title||day+' декабря')
+  b.classList.toggle('today',d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===day)
+ })
+ $('hint').textContent=!unlocked(1,d)?'Первое окно откроется 1 декабря 2026 года':unlocked(31,d)?'Нажмите на окно, чтобы открыть задание':'Окна с замком откроются в свой день в 00:00'
+}
+for(let day=1;day<=31;day++){
+ let {cx,cy,angle}=places.find(p=>p.order===day-1),b=document.createElement('button')
+ b.className='win';b.style.cssText='left:'+((cx-36)/10.8)+'%;top:'+((cy-40)/10)+'%;width:6.6667%;height:8%;--a:'+angle+'deg'
+ b.innerHTML='<span>'+day+'</span>';b.setAttribute('aria-label',day+' декабря')
+ b.classList.toggle('read',read.has(day));b.classList.toggle('done',done.has(day));buttons.push(b)
+ $('windows').append(b);b.onclick=()=>{if(unlocked(day))openDay(day,b)}
+}
+$('house').insertAdjacentHTML('beforeend','<g transform="translate(852 544)"><circle r="28" fill="#fff9ee" stroke="#526074" stroke-width="3"/><path d="M0 -20V0L-10 -13" fill="none" stroke="#435169" stroke-width="3"/>'+Array.from({length:12},(_,i)=>'<path d="M0 -25v4" stroke="#384c62" transform="rotate('+i*30+')"/>').join('')+'</g>')
+function tick(){
+ const d=new Date(),secs=Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/1000)
+ refresh(d)
+ $('timer').innerHTML=[Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].map((v,i)=>'<div><b>'+String(v).padStart(2,'0')+'</b><small>'+[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут'],['секунда','секунды','секунд']][i][v%100>=11&&v%100<=14?2:v%10===1?0:v%10>=2&&v%10<=4?1:2]+'</small></div>').join('')
+}
+tick();setInterval(tick,1000)
+const cv=$('snow'),ctx=cv.getContext('2d');cv.width=1080;cv.height=1000
+let flakes=Array.from({length:1090},()=>[Math.random()*1080,Math.random()*860,Math.random()**3*4+.9,Math.random()*6.28])
+function snow(t){
+ ctx.clearRect(0,0,1080,1000)
+ for(let f of flakes){
+ let [x,y,r,a]=f
+ if(y<842){ctx.fillStyle='rgba(243,250,255,'+((x>170&&x<910&&y>195?.47:.91)*(.7+.3*Math.sin(a+t*.002)))+')';ctx.beginPath();ctx.ellipse(x,y,r,r*.69,a+t*.001,0,7);ctx.fill()}
+ f[1]=(y+.26+r*.21)%860;f[0]=(x+1080+.68*Math.sin(t*.001+a)+.2)%1080
+ }
+ if(!reduce)requestAnimationFrame(snow)
+}
+snow(0)
+
+const dialog=document.querySelector('dialog'),form=document.querySelector('form'),file=$('file'),scene=$('scene'),fly=$('fly')
+let active,button,busy=false,posting=false
+function openDay(day,b){
+ if(busy)return
+ busy=true;active=day;button=b
+ let [lecture,page,icon,title,task]=tasks[day-1]
+ $('date').textContent=day+' декабря';$('source').textContent=(lecture.includes('–')?'Лекции ':'Лекция ')+lecture+' · с. '+page
+ $('task').textContent=task;$('title').textContent=title
+ $('symbol').innerHTML=icon==='cube'?'<svg width="80%" height="80%" viewBox="0 0 70 70" stroke="#8c2748"><path fill="#f3a5bd" d="M7 18L35 4 63 18 35 33Z"/><path fill="#bc1843" d="M7 18L35 33V65L7 48Z"/><path fill="#711333" d="M63 18L35 33V65L63 48Z"/></svg>':icon
+ fly.innerHTML=$('symbol').innerHTML
+ $('answer').value='';file.value='';showFile();$('status').textContent=done.has(day)?'Решение уже отправлено. Можно отправить новую версию.':''
+ const rect=b.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2
+ const dx=innerWidth/2-x,dy=innerHeight/2-y
+ scene.style.transformOrigin=b.style.left+' '+b.style.top
+ if(!reduce)scene.style.transform='translate('+dx+'px,'+dy+'px) scale(1.65)'
+ setTimeout(()=>{b.classList.add('open')
+ if(!reduce){
+ let r=b.getBoundingClientRect()
+ fly.style.cssText='display:grid;left:'+(r.left+r.width/2-42)+'px;top:'+(r.top+r.height/2-42)+'px'
+ fly.animate([{transform:'scale(.1) rotate(-35deg)',opacity:0},{transform:'translateY(-85px) scale(1.55) rotate(12deg)',opacity:1,offset:.55},{transform:'translateY(25px) scale(1.15)',opacity:1}],{duration:790,fill:'forwards'})
+ }
+ },reduce?0:590)
+ setTimeout(()=>{fly.style.display='none';fly.getAnimations().forEach(a=>a.cancel());read.add(day);save();b.classList.add('read');dialog.showModal();dialog.scrollTop=0},reduce?10:1380)
+}
+$('close').onclick=()=>dialog.close()
+dialog.oncancel=e=>{if(posting)e.preventDefault()}
+dialog.onclose=()=>{scene.style.transform='';button.classList.remove('open');setTimeout(()=>busy=false,reduce?0:820)}
+$('clip').onclick=()=>file.click()
+function showFile(){let f=file.files[0];$('remove').hidden=!f;$('remove').textContent=f?f.name+'  ×':''}
+file.onchange=()=>{let f=file.files[0];$('status').textContent=''
+ if(f&&(!/\.(pdf|jpe?g|png|txt|docx)$/i.test(f.name)||f.size>5242880||!f.size)){file.value='';$('status').textContent='Выберите непустой файл допустимого формата до 5 МБ.'}
+ showFile()}
+$('remove').onclick=()=>{file.value='';showFile()}
+form.onsubmit=async e=>{
+ e.preventDefault();if(posting)return
+ let student=$('student').value.trim(),answer=$('answer').value.trim(),f=file.files[0],s=$('status')
+ if(!student||(!answer&&!f)){s.textContent='Укажите имя и группу, добавьте ответ или файл.';return}
+ posting=true;$('close').disabled=$('send').disabled=true;s.textContent='Отправляем…'
+ try{
+ if(location.protocol==='file:')throw Error('offline')
+ let data=new FormData()
+ for(let [k,v] of Object.entries({student,answer,day:active}))data.append(k,v)
+ if(f)data.append('file',f)
+ let response=await fetch('./submit',{method:'POST',body:data,signal:AbortSignal.timeout(45000)})
+ if(response.status===429)throw Error('limit')
+ if(!response.ok||!(await response.json()).ok)throw Error()
+ done.add(active);save();button.classList.add('done');s.textContent='Почтовый сервер принял решение. Спасибо!'
+ }catch(err){
+ s.textContent=err.message==='offline'?'Локальная копия без автоотправки. ':err.message==='limit'?'Слишком много попыток. Попробуйте позже. ':'Отправка не подтверждена. '
+ let a=document.createElement('a');a.textContent='Создать письмо вручную';a.href='mailto:anna.petrova1512@mail.ru?subject='+encodeURIComponent('Адвент · '+active+' декабря · '+student)+'&body='+encodeURIComponent(student+'\n'+answer)
+ s.append(a);if(f)s.append(' и приложить файл заново.')
+ }finally{posting=false;$('close').disabled=$('send').disabled=false}
+}
+</script></html>
+
+
+
